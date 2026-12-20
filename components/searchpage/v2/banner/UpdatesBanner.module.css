@@ -1,0 +1,88 @@
+.banner {
+  /* Sticky position now belongs to the shared .controlsBar (SearchResultV2.module.css) —
+     UpdatesBanner has become just content inside that block. */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  background: rgba(255, 168, 0, 0.12);
+  border: 1px solid rgba(255, 148, 0, 0.5);
+  border-radius: var(--def-radius, 8px);
+  font-size: 13px;
+  line-height: 18px;
+  color: #553600;
+}
+
+.text {
+  flex: 1;
+  white-space: normal;
+}
+
+/*
+ * detailsBtn — style of the sort radio buttons (.option in SortToggle:
+ * blog category_item), but with secondary background instead of primary.
+ */
+.detailsBtn {
+  flex-shrink: 0;
+  display: inline-block;
+  padding: 10px 12px;
+  background-color: var(--secondary);
+  color: var(--font-white);
+  border: 1px solid var(--secondary);
+  border-radius: var(--def-radius);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity var(--base-transition);
+}
+
+.detailsBtn:hover {
+  opacity: 0.9;
+}
+
+@media (min-width: 810px) {
+  .detailsBtn {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+
+/* closeBtn — style of .reset_btn from filterContent: transparent + underline. */
+.closeBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 17px;
+  overflow: hidden;
+  background-color: transparent;
+  border: none;
+  text-decoration: underline;
+  color: #553600;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.closeBtn:hover {
+  color: #2a1d00;
+}
+
+/*
+ * Mobile <500px: text takes full width, buttons wrap to a new line
+ * aligned to the right (margin-left:auto on the first one pushes both right).
+ */
+@media (max-width: 499px) {
+  .banner {
+    flex-wrap: wrap;
+  }
+
+  .text {
+    flex: 1 0 100%;
+  }
+
+  .detailsBtn {
+    margin-left: auto;
+  }
+}

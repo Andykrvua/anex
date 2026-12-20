@@ -104,14 +104,7 @@ const useStore = create(
     },
     setSearchFilter: (data) => set((state) => ({ searchFilter: { ...state.searchFilter, ...data } })),
     applyFilter: false,
-    setApplyFilter: (applyFilter) =>
-      set({
-        applyFilter,
-        searchResultSort: {
-          price: { active: false, dir: 'asc' },
-          rating: { active: false, dir: 'desc' },
-        },
-      }),
+    setApplyFilter: (applyFilter) => set({ applyFilter }),
     openStreetMap: {},
     setOpenStreetMap: (openStreetMap) => set({ openStreetMap }),
     hotelImg: {},
@@ -119,21 +112,9 @@ const useStore = create(
     startSearch: false,
     setStartSearch: (startSearch) => set({ startSearch }),
     searchInProgress: false,
-    setSearchInProgress: (searchInProgress) =>
-      set({
-        searchInProgress,
-        searchResultSort: {
-          price: { active: false, dir: 'asc' },
-          rating: { active: false, dir: 'desc' },
-        },
-      }),
+    setSearchInProgress: (searchInProgress) => set({ searchInProgress }),
     hotelService: {},
     setHotelService: (hotelService) => set({ hotelService }),
-    searchResultSort: {
-      price: { active: false, dir: 'asc' },
-      rating: { active: false, dir: 'desc' },
-    },
-    setSearchResultSort: (searchResultSort) => set({ searchResultSort }),
     offerParams: {},
     setOfferParams: (offerParams) => set({ offerParams }),
     currentOffer: {},
@@ -211,7 +192,7 @@ export const useGetHotelImg = () => useStore((state) => state.hotelImg);
 export const useSetHotelImg = () => useStore((state) => state.setHotelImg);
 
 // flag true after make search params
-// потрібен щоб визначити прийшов користувач з іншої стоірнки чи ввів урл запит в браузер
+// needed to determine whether the user arrived from another page or typed a URL in the browser
 export const useGetStartSearch = () => useStore((state) => state.startSearch);
 export const useSetStartSearch = () => useStore((state) => state.setStartSearch);
 
@@ -224,8 +205,6 @@ export const useGetHotelService = () => useStore((state) => state.hotelService);
 export const useSetHotelService = () => useStore((state) => state.setHotelService);
 
 // sort control
-export const useGetSearchResultSort = () => useStore((state) => state.searchResultSort);
-export const useSetSearchResultSort = () => useStore((state) => state.setSearchResultSort);
 // offer page req params
 export const useGetOfferParams = () => useStore((state) => state.offerParams);
 export const useSetOfferParams = () => useStore((state) => state.setOfferParams);

@@ -1,0 +1,159 @@
+/*
+ * Drawer (FAB + side panel + backdrop) for the "Updates" panel.
+ * Styling mirrors the main burger menu (see components/common/burger):
+ * var(--bg) background, border-bottom on header, svg close button;
+ * the only difference is slide from the right (not left like the burger).
+ *
+ * Both mobile and desktop use the same right-side panel; the only difference
+ * is width (320px ↔ 420px on >=810px), same as the burger.
+ */
+
+.fab {
+  position: fixed;
+  right: 25px;
+  bottom: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border-radius: var(--def-radius);
+  border: none;
+  background: var(--secondary);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  z-index: 50;
+}
+
+.fab:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .fab {
+    right: 8px;
+    bottom: 150px;
+  }
+}
+
+.fabCount {
+  background: #fff;
+  color: var(--secondary);
+  border-radius: 12px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+/*
+ * Backdrop — copy of burger overlay: var(--primary-03), fade-in.
+ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--primary-03);
+  z-index: var(--burger-z, 15);
+  animation: fadeIn 0.2s ease-out;
+}
+
+/*
+ * Side panel — same bg as burger, full-height, overflow-y auto.
+ * Slide from right.
+ */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(var(--burger-z, 15) + 1);
+  width: 320px;
+  max-width: 90vw;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: slideLeft 0.22s ease-out;
+}
+
+@media (min-width: 810px) {
+  .drawer {
+    width: 420px;
+  }
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.title {
+  flex: 1;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (min-width: 810px) {
+  .title {
+    padding: 0 40px;
+  }
+}
+
+.headerCount {
+  margin-left: 6px;
+  color: var(--primary-light, #888);
+  font-weight: normal;
+}
+
+.headerClose {
+  margin: 10px;
+}
+
+/*
+ * Mobile/desktop close button variants mirror the burger:
+ * <810 — arrow + line, >=810 — X stroke. The inactive variant is hidden
+ * via display:none at the appropriate breakpoint.
+ */
+.headerCloseMobile {
+  display: flex;
+}
+
+.headerCloseDesktop {
+  display: none;
+}
+
+@media (min-width: 810px) {
+  .headerCloseMobile {
+    display: none;
+  }
+
+  .headerCloseDesktop {
+    display: flex;
+  }
+}
+
+.drawerBody {
+  flex: 1;
+  padding: 0 20px;
+}
+
+@media (min-width: 810px) {
+  .drawerBody {
+    padding: 0 40px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideLeft {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}

@@ -1,0 +1,60 @@
+/*
+ * Radio button style taken from /blog .categoryList .category_item:
+ * white background, line-border, primary on hover/active, mobile/desktop padding+font.
+ * .root has its own border/background removed — the sticky controlsBar container provides them.
+ */
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.label {
+  font-weight: 700;
+  color: #555;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.option {
+  display: inline-block;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--def-radius);
+  background-color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--base-transition),
+    background-color var(--base-transition);
+}
+
+.option input {
+  display: none;
+}
+
+.option:hover {
+  color: var(--font-white);
+  background-color: var(--primary);
+}
+
+.optionActive {
+  color: var(--font-white);
+  background-color: var(--primary);
+}
+
+@media (min-width: 810px) {
+  .option {
+    padding: 12px 18px;
+    /* font-size: 14px; */
+  }
+}

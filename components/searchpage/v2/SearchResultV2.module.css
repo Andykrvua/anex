@@ -1,0 +1,127 @@
+.root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.listColumn {
+  width: 100%;
+  min-width: 0;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+/*
+ * "Dirty" filter (user changed it but didn't press "Apply") — dim the
+ * list so the user sees that the data does not reflect the current filter
+ * selection. Previously this visual hint was provided by legacy SearchResult —
+ * it accepted isFilterBtnShow and toggled opacity on the list. After switching
+ * to v2 the prop was ignored and the effect was lost. pointer-events are not
+ * blocked — clicks on cards/slots remain functional, the user can still
+ * navigate to a hotel.
+ */
+.listStale {
+  opacity: 0.5;
+  filter: saturate(0.7);
+}
+
+/*
+ * All informational/control elements before the list — UpdatesBanner +
+ * SortToggle + QualityFilters — merged into one sticky container. Previously
+ * only UpdatesBanner was sticky (top:76px); now the whole block sticks
+ * together below SearchProgress.
+ */
+.controlsBar {
+  position: sticky;
+  top: 76px;
+  z-index: 4;
+  padding: 15px;
+  margin-bottom: 25px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--def-radius);
+}
+
+/*
+ * User unpinned sticky — controlsBar stays in flow, does not stick.
+ * position: relative is needed so pinBtn (absolute) references this same block.
+ */
+.controlsBarUnpinned {
+  position: relative;
+  top: auto;
+}
+
+/*
+ * Tool buttons (pin / collapse) — positioned in the top-right corner of
+ * controlsBar in a single row with a fixed gap.
+ */
+.toolButtons {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.toolBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--def-radius);
+  color: #888;
+  background-color: var(--white);
+  cursor: pointer;
+  box-shadow: var(--arrow-btn-shadow);
+  transition: color var(--base-transition), background-color var(--base-transition),
+    border-color var(--base-transition);
+}
+
+.toolBtn:hover {
+  color: var(--primary);
+}
+
+.toolBtnActive {
+  color: var(--primary);
+}
+
+/*
+ * Group: SortToggle + QualityFilters. Collapse/expand animation via
+ * grid-template-rows 1fr ↔ 0fr — the browser interpolates height without
+ * knowing the natural height. The inner wrapper with overflow:hidden clips
+ * content at 0fr. Support: Chrome 117+, Firefox 116+, Safari 17+ — in older
+ * browsers there is no animation but collapse/expand works (snap).
+ */
+/*
+ * margin-top is animated in sync with grid-template-rows: both become 0
+ * when collapsed → the visible block height (including top margin) interpolates
+ * to 0 without leftover gaps.
+ */
+.toolsGroup {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-top: 16px;
+  opacity: 1;
+  transition: grid-template-rows 0.25s ease, opacity 0.2s ease,
+    margin-top 0.25s ease;
+}
+
+.toolsGroupCollapsed {
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+}
+
+.toolsGroupInner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.paginationWrapper {
+  margin-top: 16px;
+}

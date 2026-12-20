@@ -3,9 +3,9 @@
   position: relative;
   padding-left: 34px;
   cursor: pointer;
-  color: var(--primary-light);
-  font-size: 16px;
-  line-height: 16px;
+  color: var(--primary);
+  font-size: 14px;
+  line-height: 1.2;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -52,4 +52,13 @@
 .checkbox_container input:checked ~ .checkmark svg {
   stroke: var(--white);
   opacity: 1;
+}
+
+.checkbox_container.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.checkbox_container.disabled input {
+  cursor: not-allowed;
 }
