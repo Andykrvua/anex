@@ -1,14 +1,15 @@
 import { useIntl } from 'react-intl';
-import Head from 'next/head';
+import SeoHead from 'components/common/seoHead/seoHead.js';
+import { blogSeoContent } from 'utils/blogSeo';
 import { useRouter } from 'next/router';
 import { links } from 'utils/links';
 import BlogContent from 'components/blog/blog';
 import DefaultErrorPage from 'next/error';
 import { blogApi } from 'utils/constants';
-import { getCategoriesSlug, getPostsFromCategory, getCategories, getCountries } from 'utils/fetch';
+import { getCategoriesSlug, getPostsFromCategory, getCategories, getCountries, getPageSettings } from 'utils/fetch';
 import { GetLangField } from 'utils/getLangField';
 
-export default function Category({ postsList, categoryList, loc, slug, countryList }) {
+export default function Category({ postsList, categoryList, loc, slug, countryList, blogSettings }) {
   const intl = useIntl();
 
   const router = useRouter();
@@ -44,10 +45,7 @@ export default function Category({ postsList, categoryList, loc, slug, countryLi
 
   return (
     <>
-      <Head>
-        <title>Anex Main</title>
-        <meta name="description" content="Anex Main" />
-      </Head>
+      <SeoHead content={blogSeoContent(blogSettings, [name])} />
       {!router.isFallback && !searchSlug.includes(true) ? (
         <DefaultErrorPage statusCode={404} />
       ) : (
@@ -116,8 +114,9 @@ export async function getStaticProps(context) {
   const postsList = await getPostsFromCategory(slug, page);
   const resCategoryList = await getCategories();
   const resCountryList = await getCountries();
+  const blogSettings = await getPageSettings('blog_page', loc, 'translations.description,translations.title');
 
-  if (postsList.errors || resCategoryList.errors || resCountryList.errors) {
+  if (postsList.errors || resCategoryList.errors || resCountryList.errors || blogSettings.errors) {
     // if server down and incorrect request
     /* eslint-disable-next-line */
     console.log('error: ', postsList?.errors);
@@ -125,6 +124,8 @@ export async function getStaticProps(context) {
     console.log('error: ', resCategoryList?.errors);
     /* eslint-disable-next-line */
     console.log('error: ', resCountryList.errors);
+    /* eslint-disable-next-line */
+    console.log('error: ', blogSettings?.errors);
     throw new Error('ERROR BLOG CAT2');
     // return {
     //   notFound: true,
@@ -135,7 +136,7 @@ export async function getStaticProps(context) {
   const countryList = resCountryList.data;
 
   return {
-    props: { postsList, categoryList, loc, slug, countryList },
+    props: { postsList, categoryList, loc, slug, countryList, blogSettings: blogSettings.data },
     revalidate: 30,
   };
 }

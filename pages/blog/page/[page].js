@@ -1,13 +1,14 @@
 import { useIntl } from 'react-intl';
-import Head from 'next/head';
+import SeoHead from 'components/common/seoHead/seoHead.js';
+import { blogSeoContent } from 'utils/blogSeo';
 import { links } from 'utils/links';
 import { blogApi } from 'utils/constants';
 import { useRouter } from 'next/router';
 import BlogContent from 'components/blog/blog';
 import DefaultErrorPage from 'next/error';
-import { getPostsMeta, getPostsList, getCategories, getCountries } from 'utils/fetch';
+import { getPostsMeta, getPostsList, getCategories, getCountries, getPageSettings } from 'utils/fetch';
 
-export default function Blog({ postsList, categoryList, loc, current, countryList }) {
+export default function Blog({ postsList, categoryList, loc, current, countryList, blogSettings }) {
   const intl = useIntl();
 
   //нужно для передачи в HEAD
@@ -48,10 +49,7 @@ export default function Blog({ postsList, categoryList, loc, current, countryLis
 
   return (
     <>
-      <Head>
-        <title>Anex Blog</title>
-        <meta name="description" content="Anex Main" />
-      </Head>
+      <SeoHead content={blogSeoContent(blogSettings, [intl.formatMessage({ id: 'page' }) + ' ' + current])} />
       {!router.isFallback && (!postsList?.meta || pagesCount < current) ? (
         <DefaultErrorPage statusCode={404} />
       ) : (
@@ -111,8 +109,9 @@ export async function getStaticProps(context) {
   const postsList = await getPostsList(current);
   const categoryList = await getCategories();
   const resCountryList = await getCountries();
+  const blogSettings = await getPageSettings('blog_page', loc, 'translations.description,translations.title');
 
-  if (postsList.errors || categoryList.errors || resCountryList.errors) {
+  if (postsList.errors || categoryList.errors || resCountryList.errors || blogSettings.errors) {
     // if server down and incorrect request
     /* eslint-disable-next-line */
     console.log('error: ', postsList?.errors);
@@ -120,6 +119,8 @@ export async function getStaticProps(context) {
     console.log('error: ', postsList?.errors);
     /* eslint-disable-next-line */
     console.log('error: ', resCountryList.errors);
+    /* eslint-disable-next-line */
+    console.log('error: ', blogSettings?.errors);
     throw new Error('ERROR BLOG PAGE');
     // return {
     //   notFound: true,
@@ -135,6 +136,7 @@ export async function getStaticProps(context) {
       loc,
       current,
       countryList,
+      blogSettings: blogSettings.data,
     },
     revalidate: 30,
   };
