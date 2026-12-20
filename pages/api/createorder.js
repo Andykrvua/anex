@@ -4,6 +4,14 @@ const item = {
   lead_order_tour: 'lead_order_tour',
 };
 
+const allowedItems = [
+  'certificates',
+  'lead',
+  'lead_pick_tour',
+  'lead_order_tour',
+  'lead_request_call',
+];
+
 const validateTurnstile = async (token, remoteip) => {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret || !token) {
@@ -62,6 +70,11 @@ const getCaptchaEnabled = async () => {
 };
 
 export default async function handler(req, res) {
+  // Requests that do not come from our forms (crawlers, bots) must not reach the CMS or trigger an email
+  if (req.method !== 'POST' || !allowedItems.includes(req.body?.item)) {
+    return res.status(400).json({ ok: false });
+  }
+
   const captchaItems = ['lead_pick_tour', 'lead_request_call'];
   if (captchaItems.includes(req.body?.item) && process.env.TURNSTILE_SECRET_KEY) {
     const captchaEnabled = await getCaptchaEnabled();
