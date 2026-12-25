@@ -19,6 +19,7 @@ import {
 } from 'store/searchStore';
 import { stringifyCrewComposition } from 'utils/customer-crew';
 import { buildDateSearchQuery } from 'utils/dateRange';
+import { toApiNights, toApiPrice } from 'utils/operatorSearchParams';
 
 const ACCESS_TOKEN = '337da-65e22-26745-a251f-77b9e';
 const ENDPOINT = 'https://api.otpusk.com/api/2.6/tours/getResults';
@@ -67,14 +68,14 @@ function buildUrl(params, page, number) {
     `${ENDPOINT}?page=${page}&number=${number}&lang=${loc}` +
     `&transport=${transport}&from=${up.value}&to=${down.value}` +
     `&checkIn=${checkIn}&checkTo=${checkTo}` +
-    `&nights=${night.from}&nightsTo=${night.to}` +
+    `&nights=${toApiNights(night.from)}&nightsTo=${toApiNights(night.to)}` +
     `&people=${people}&access_token=${ACCESS_TOKEN}`;
 
   if (toCities && toCities.length > 0) {
     url += `&toCities=${toCities.join(',')}`;
   }
-  url += `&price=${filters.price}`;
-  url += `&priceTo=${filters.priceTo}`;
+  url += `&price=${toApiPrice(filters.price)}`;
+  url += `&priceTo=${toApiPrice(filters.priceTo)}`;
   url += `&stars=${filters.stars}`;
   url += `&food=${filters.food}`;
   url += `&services=${filters.services}`;
