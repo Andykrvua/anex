@@ -15,7 +15,7 @@ import { inputRangeData } from '../../utils/constants';
 import { stringifyCrewComposition } from '../../utils/customer-crew';
 import { buildDateSearchQuery } from '../../utils/dateRange';
 
-export default function SearchButton() {
+export default function SearchButton({ setModalIsOpen }) {
   const router = useRouter();
 
   const up = useGetUp();
@@ -32,6 +32,19 @@ export default function SearchButton() {
     if (getSearchInProgress) {
       return;
     }
+
+    // The operator API rejects a search without destination or departure,
+    // so open the list to choose from instead of starting it.
+    if (!down.value) {
+      setModalIsOpen('btn_down');
+      return;
+    }
+    // An empty string is a valid choice here: accommodation only, no transport.
+    if (up.value === null || up.value === undefined) {
+      setModalIsOpen('btn_up');
+      return;
+    }
+
     const { checkIn, checkTo, plusDays, dateType } = buildDateSearchQuery(date, initialDate);
 
     // Preserve already-applied filter params from URL so that changing main-form

@@ -112,7 +112,7 @@ export default function MainForm() {
       />
       <MemoPersonField modalIsOpen={modalIsOpen} setModalIsOpen={setModalIsOpen} />
 
-      <SearchButton />
+      <SearchButton setModalIsOpen={setModalIsOpen} />
     </div>
   );
 }
